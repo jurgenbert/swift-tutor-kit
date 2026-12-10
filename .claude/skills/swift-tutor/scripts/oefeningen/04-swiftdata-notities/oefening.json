@@ -1,0 +1,29 @@
+{
+  "titel": "Notities bewaren met SwiftData",
+  "fase": "6. SwiftData",
+  "files": ["Notitie.swift", "NotitiesView.swift", "*App.swift"],
+  "required": [
+    {"file": "Notitie.swift", "pattern": "@Model\\b", "message": "Notitie moet een SwiftData-model zijn.", "concept": "@Model"},
+    {"file": "Notitie.swift", "pattern": "\\bclass\\s+Notitie\\b", "message": "Een SwiftData-model is een class, geen struct.", "concept": "@Model op een class"},
+    {"file": "Notitie.swift", "pattern": "\\bvar\\s+titel\\s*:\\s*String\\b", "message": "Notitie heeft een eigenschap titel van het type String nodig.", "concept": "eigenschappen van een model"},
+    {"file": "Notitie.swift", "pattern": "\\bvar\\s+inhoud\\s*:\\s*String\\b", "message": "Notitie heeft een eigenschap inhoud van het type String nodig.", "concept": "eigenschappen van een model"},
+    {"file": "Notitie.swift", "pattern": "\\bvar\\s+aangemaaktOp\\s*:\\s*Date\\b", "message": "Notitie heeft een eigenschap aangemaaktOp van het type Date nodig.", "concept": "eigenschappen van een model"},
+    {"file": "Notitie.swift", "pattern": "\\binit\\s*\\(\\s*titel\\s*:\\s*String\\s*,\\s*inhoud\\s*:\\s*String", "message": "Notitie heeft een init(titel:inhoud:) nodig.", "concept": "initializer"},
+    {"file": "*App.swift", "pattern": "\\.modelContainer\\s*\\(", "message": "Je app vertelt SwiftData nog niet welke modellen het moet bewaren.", "concept": "modelContainer"},
+    {"file": "NotitiesView.swift", "pattern": "@Query\\b", "message": "Haal de notities op uit de database met de juiste property wrapper.", "concept": "@Query"},
+    {"file": "NotitiesView.swift", "pattern": "@Environment\\s*\\(\\s*\\\\\\.modelContext\\s*\\)", "message": "Je view heeft toegang tot de model context nodig om notities toe te voegen of te verwijderen.", "concept": "modelContext"},
+    {"file": "NotitiesView.swift", "pattern": "\\.insert\\s*\\(", "message": "Nieuwe notities worden nog niet in de database ingevoegd.", "concept": "modelContext.insert"},
+    {"file": "NotitiesView.swift", "pattern": "\\.delete\\s*\\(", "message": "Notities kunnen nog niet verwijderd worden.", "concept": "modelContext.delete"},
+    {"file": "NotitiesView.swift", "pattern": "\\bNavigationStack\\b", "message": "Zet je scherm in een navigatiecontainer.", "concept": "NavigationStack"},
+    {"file": "NotitiesView.swift", "pattern": "#Preview\\b[\\s\\S]*\\.modelContainer\\s*\\(", "message": "Je #Preview heeft een (in-memory) modelContainer nodig, anders crasht hij.", "concept": "preview met SwiftData"}
+  ],
+  "forbidden": [
+    {"file": "*", "pattern": "@Model\\s+(final\\s+)?struct\\b", "message": "@Model werkt niet op een struct.", "concept": "@Model op een class"},
+    {"pattern": "\\bvar\\s+description\\s*:", "message": "description is een verboden naam voor een eigenschap in een @Model.", "concept": "verboden namen in SwiftData"},
+    {"pattern": "\\bNSManagedObject\\b|\\bNSPersistentContainer\\b|@FetchRequest\\b", "message": "Dit is Core Data; gebruik SwiftData.", "concept": "SwiftData"},
+    {"pattern": "\\bNavigationView\\b", "message": "NavigationView is verouderd.", "concept": "NavigationStack"},
+    {"pattern": "[\\w)\\]]!(?!=)", "message": "Vermijd force unwraps (!) en try!.", "concept": "veilige foutafhandeling"}
+  ],
+  "tests": {"kind": "swiftpm", "source_files": ["Notitie.swift"]},
+  "xcode_build": true
+}

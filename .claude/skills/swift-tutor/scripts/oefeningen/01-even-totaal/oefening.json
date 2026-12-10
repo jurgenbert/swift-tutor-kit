@@ -1,0 +1,17 @@
+{
+  "titel": "Som van de even getallen",
+  "fase": "1. Swift-basis",
+  "files": ["EvenTotaal.swift"],
+  "required": [
+    {"pattern": "\\bfunc\\s+evenTotaal\\s*\\(\\s*_\\s+getallen\\s*:\\s*\\[\\s*Int\\s*\\]\\s*\\)\\s*->\\s*Int", "message": "De functie evenTotaal(_ getallen: [Int]) -> Int ontbreekt of heeft een andere signatuur dan in de opdracht.", "concept": "functies met parameters en returntype"},
+    {"pattern": "\\bfor\\s+\\w+\\s+in\\b", "message": "Je oplossing moet een for-in-lus gebruiken.", "concept": "for-in-lus"},
+    {"pattern": "%\\s*2", "message": "Hoe controleer je of een getal even is? Gebruik de restoperator.", "concept": "restoperator %"}
+  ],
+  "forbidden": [
+    {"pattern": "\\.reduce\\s*\\(", "message": "Gebruik geen reduce(); tel zelf op met een lus.", "concept": "for-in-lus"},
+    {"pattern": "\\.filter\\s*[({]", "message": "Gebruik geen filter(); controleer elk getal zelf in de lus.", "concept": "if in een lus"},
+    {"pattern": "\\.isMultiple\\s*\\(", "message": "Gebruik de restoperator % in plaats van isMultiple(of:).", "concept": "restoperator %"},
+    {"pattern": "\\.(sum|reduce)\\b", "message": "Tel de getallen zelf op met een lus.", "concept": "for-in-lus"}
+  ],
+  "tests": {"kind": "swiftpm"}
+}

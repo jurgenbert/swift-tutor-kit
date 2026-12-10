@@ -1,0 +1,28 @@
+{
+  "titel": "SwiftUI-scherm voor de takenlijst",
+  "fase": "4-5. SwiftUI-basis, lijsten en navigatie",
+  "files": ["TakenlijstView.swift", "Taak.swift", "Takenlijst.swift"],
+  "required": [
+    {"file": "TakenlijstView.swift", "pattern": "\\bstruct\\s+TakenlijstView\\s*:\\s*View\\b", "message": "Er moet een struct TakenlijstView zijn die een View is.", "concept": "View-struct"},
+    {"file": "TakenlijstView.swift", "pattern": "\\bNavigationStack\\b", "message": "Zet je scherm in een navigatiecontainer met een titel.", "concept": "NavigationStack"},
+    {"file": "TakenlijstView.swift", "pattern": "\\.navigationTitle\\s*\\(", "message": "Je scherm heeft nog geen titel bovenaan.", "concept": "navigationTitle"},
+    {"file": "TakenlijstView.swift", "pattern": "\\bList\\b", "message": "Toon de taken in een lijst.", "concept": "List"},
+    {"file": "TakenlijstView.swift", "pattern": "\\bForEach\\b", "message": "Gebruik ForEach om voor elke taak een rij te maken (nodig om te kunnen verwijderen).", "concept": "ForEach"},
+    {"file": "TakenlijstView.swift", "pattern": "@State\\s+(private\\s+)?var\\s+\\w+\\s*=\\s*Takenlijst\\s*\\(", "message": "De view moet eigenaar zijn van een Takenlijst-object. Welke property wrapper gebruik je daarvoor?", "concept": "@State met @Observable"},
+    {"file": "TakenlijstView.swift", "pattern": "@State\\s+(private\\s+)?var\\s+\\w+\\s*(:\\s*String\\s*)?=\\s*\"", "message": "Je hebt een @State-variabele (String) nodig voor de tekst van een nieuwe taak.", "concept": "@State voor invoer"},
+    {"file": "TakenlijstView.swift", "pattern": "\\bTextField\\s*\\(", "message": "De gebruiker moet de titel van een nieuwe taak kunnen intypen.", "concept": "TextField"},
+    {"file": "TakenlijstView.swift", "pattern": "\\bButton\\s*\\(", "message": "Er is een knop nodig (bv. om toe te voegen of af te vinken).", "concept": "Button"},
+    {"file": "TakenlijstView.swift", "pattern": "\\.voegToe\\s*\\(", "message": "Je scherm roept voegToe(titel:) van je model nog nergens aan.", "concept": "model gebruiken vanuit de view"},
+    {"file": "TakenlijstView.swift", "pattern": "\\.wisselStatus\\s*\\(", "message": "Je kan een taak nog niet afvinken vanuit het scherm.", "concept": "model gebruiken vanuit de view"},
+    {"file": "TakenlijstView.swift", "pattern": "\\.onDelete\\s*(\\{|\\()|\\.swipeActions\\b", "message": "Taken moeten verwijderd kunnen worden door te vegen.", "concept": "onDelete / swipeActions"},
+    {"file": "TakenlijstView.swift", "pattern": "#Preview\\b", "message": "Voeg een #Preview toe zodat je je scherm in Xcode ziet.", "concept": "#Preview"}
+  ],
+  "forbidden": [
+    {"pattern": "\\bNavigationView\\b", "message": "NavigationView is verouderd.", "concept": "NavigationStack"},
+    {"pattern": "\\.foregroundColor\\s*\\(", "message": "foregroundColor() is verouderd.", "concept": "moderne modifiers"},
+    {"pattern": "\\.onTapGesture\\s*[({]", "message": "Gebruik een Button in plaats van onTapGesture: dat is toegankelijker.", "concept": "Button en toegankelijkheid"},
+    {"pattern": "\\bObservableObject\\b|@StateObject\\b|@ObservedObject\\b|@Published\\b", "message": "Gebruik de moderne @Observable-aanpak, niet de oude.", "concept": "@Observable"},
+    {"pattern": "[\\w)\\]]!(?!=)", "message": "Vermijd force unwraps (!).", "concept": "optionals"}
+  ],
+  "xcode_build": true
+}

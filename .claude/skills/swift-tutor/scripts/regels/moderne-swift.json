@@ -1,0 +1,20 @@
+[
+  {"pattern": "\\.foregroundColor\\s*\\(", "message": "foregroundColor() is verouderd; Xcode kent een nieuwere modifier.", "reference": "vakkennis/swiftui/api.md"},
+  {"pattern": "\\.cornerRadius\\s*\\(", "message": "cornerRadius() is verouderd; er is een nieuwere manier om hoeken af te ronden.", "reference": "vakkennis/swiftui/api.md"},
+  {"pattern": "\\bNavigationView\\b", "message": "NavigationView is verouderd; er is een nieuwere navigatiecontainer.", "reference": "vakkennis/swiftui/navigation.md"},
+  {"pattern": "\\bObservableObject\\b", "message": "ObservableObject is de oude manier om data waarneembaar te maken.", "reference": "vakkennis/swiftui/data.md"},
+  {"pattern": "@Published\\b", "message": "@Published hoort bij de oude ObservableObject-aanpak.", "reference": "vakkennis/swiftui/data.md"},
+  {"pattern": "@StateObject\\b|@ObservedObject\\b|@EnvironmentObject\\b", "message": "Oude property wrapper voor waarneembare objecten.", "reference": "vakkennis/swiftui/data.md"},
+  {"pattern": "\\.tabItem\\s*\\{", "message": "tabItem() is verouderd; er is een nieuwere Tab-API.", "reference": "vakkennis/swiftui/api.md"},
+  {"pattern": "\\.onTapGesture\\s*[({]", "message": "onTapGesture is slecht toegankelijk als je eigenlijk een knop bedoelt.", "reference": "vakkennis/swiftui/accessibility.md"},
+  {"pattern": "DispatchQueue\\.main\\.async", "message": "Oude GCD-stijl; moderne Swift gebruikt concurrency (async/await, @MainActor).", "reference": "vakkennis/concurrency/structured.md"},
+  {"pattern": "Task\\.sleep\\s*\\(\\s*nanoseconds", "message": "Task.sleep(nanoseconds:) is omslachtig; er is een leesbaardere variant.", "reference": "vakkennis/moderne-swift-regels.md"},
+  {"pattern": "String\\s*\\(\\s*format\\s*:", "message": "C-stijl formattering; Swift heeft FormatStyle (bv. .formatted()).", "reference": "vakkennis/moderne-swift-regels.md"},
+  {"pattern": "\\b(DateFormatter|NumberFormatter|MeasurementFormatter)\\s*\\(", "message": "Oude Formatter-klasse; gebruik de moderne FormatStyle-API.", "reference": "vakkennis/moderne-swift-regels.md"},
+  {"pattern": "UIScreen\\.main\\.bounds", "message": "UIScreen.main.bounds geeft niet de beschikbare ruimte voor je view.", "reference": "vakkennis/swiftui/resizability.md"},
+  {"pattern": "showsIndicators\\s*:\\s*false", "message": "Er is een aparte modifier om scroll-indicatoren te verbergen.", "reference": "vakkennis/swiftui/api.md"},
+  {"pattern": "\\btry!", "message": "try! laat je app crashen bij een fout. Kan je de fout opvangen?", "reference": "vakkennis/moderne-swift-regels.md"},
+  {"pattern": "\\.fontWeight\\s*\\(\\s*\\.bold\\s*\\)", "message": "Voor vet is er een kortere modifier.", "reference": "vakkennis/moderne-swift-regels.md"},
+  {"pattern": "\\bAnyView\\b", "message": "AnyView is zelden nodig en maakt SwiftUI trager.", "reference": "vakkennis/swiftui/views.md"},
+  {"pattern": "\\.font\\s*\\(\\s*\\.system\\s*\\(\\s*size\\s*:", "message": "Vaste lettergrootte negeert Dynamic Type (grotere tekst voor wie dat nodig heeft).", "reference": "vakkennis/swiftui/accessibility.md"}
+]

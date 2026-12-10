@@ -1,0 +1,71 @@
+{
+  "titel": "Model voor een takenlijst (@Observable)",
+  "fase": "2-3. Types, modellen en observatie",
+  "files": [
+    "Taak.swift",
+    "Takenlijst.swift"
+  ],
+  "required": [
+    {
+      "file": "Taak.swift",
+      "pattern": "\\bstruct\\s+Taak\\b[^{]*\\bIdentifiable\\b",
+      "message": "Taak moet een struct zijn die Identifiable is.",
+      "concept": "struct en Identifiable"
+    },
+    {
+      "file": "Takenlijst.swift",
+      "pattern": "@Observable\\b",
+      "message": "Takenlijst moet waarneembaar zijn voor SwiftUI (moderne manier).",
+      "concept": "@Observable"
+    },
+    {
+      "file": "Takenlijst.swift",
+      "pattern": "@MainActor\\b",
+      "message": "Een @Observable klasse voor de UI hoort op de main actor te draaien.",
+      "concept": "@MainActor"
+    },
+    {
+      "file": "Takenlijst.swift",
+      "pattern": "\\bclass\\s+Takenlijst\\b",
+      "message": "Takenlijst moet een class zijn.",
+      "concept": "class versus struct"
+    },
+    {
+      "file": "Takenlijst.swift",
+      "pattern": "\\bvar\\s+aantalOpen\\s*:\\s*Int\\s*\\{",
+      "message": "aantalOpen moet een computed property zijn (var aantalOpen: Int { ... }).",
+      "concept": "computed property"
+    },
+    {
+      "file": "Takenlijst.swift",
+      "pattern": "\\bguard\\b|\\bif\\b",
+      "message": "Controleer of de titel leeg is voor je een taak toevoegt.",
+      "concept": "guard / if"
+    }
+  ],
+  "forbidden": [
+    {
+      "pattern": "\\bObservableObject\\b",
+      "message": "Gebruik niet de oude ObservableObject-aanpak.",
+      "concept": "@Observable"
+    },
+    {
+      "pattern": "@Published\\b",
+      "message": "@Published is niet nodig met @Observable.",
+      "concept": "@Observable"
+    },
+    {
+      "pattern": "\\bimport\\s+SwiftUI\\b",
+      "message": "Een model heeft SwiftUI niet nodig. Welk framework is genoeg?",
+      "concept": "scheiding model en view"
+    },
+    {
+      "pattern": "[\\w)\\]]!(?!=)",
+      "message": "Vermijd force unwraps (!). Wat gebeurt er als de waarde nil is?",
+      "concept": "optionals veilig uitpakken"
+    }
+  ],
+  "tests": {
+    "kind": "swiftpm"
+  }
+}

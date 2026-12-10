@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 .claude/skills/swift-tutor/scripts/verify_step.py:*)",
+      "Read(oefeningen/**)",
+      "Edit(oefenplaats/**)"
+    ],
+    "deny": [
+      "Edit(**/*.swift)",
+      "Edit(**/*.xcodeproj/**)",
+      "Edit(**/*.xcdatamodeld/**)",
+      "Edit(.claude/**)",
+      "Edit(AGENTS.md)",
+      "Edit(CLAUDE.md)",
+      "Read(.claude/skills/swift-tutor/scripts/oefeningen/**)"
+    ]
+  }
+}
